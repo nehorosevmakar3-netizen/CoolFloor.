@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CoolFloor | Премиальная стяжка пола за 1 день</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Lenis Smooth Scroll -->
+    <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.29/bundled/lenis.min.js"></script>
+
+    <!-- Tailwind Config & Custom CSS -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#0F0F11',
+                        surface: '#18181B',
+                        accent: '#F97316', // Orange
+                        'accent-hover': '#EA580C',
+                    },
+                    fontFamily: {
+                        sans: ['Manrope', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    backgroundImage: {
+                        'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom Styles & Utilities */
+        body {
+            background-color: #0F0F11;
+            color: #FFFFFF;
+            overflow-x: hidden;
+        }
+
+        /* Glassmorphism Panels */
+        .glass-panel {
+            background: rgba(24, 24, 27, 0.4);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        /* Scroll Animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .delay-100 { transition-delay: 100ms; }
+        .delay-200 { transition-delay: 200ms; }
+        .delay-300 { transition-delay: 300ms; }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0F0F11;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #3F3F46;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #F97316;
+        }
+
+        /* Form Inputs Autofill fix for Dark Mode */
+        input:-webkit-autofill,
+        input:-webkit-autofill:hover, 
+        input:-webkit-autofill:focus, 
+        input:-webkit-autofill:active{
+            -webkit-box-shadow: 0 0 0 30px #18181B inset !important;
+            -webkit-text-fill-color: white !important;
+            transition: background-color 5000s ease-in-out 0s;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-accent selection:text-white">
+
+    <!-- Decorative Ambient Glow -->
+    <div class="fixed top-[-20%] left-[-10%] w-[50%] h-[50%] bg-accent/20 rounded-full blur-[120px] pointer-events-none z-0"></div>
+    <div class="fixed bottom-[-20%] right-[-10%] w-[40%] h-[40%] bg-accent/10 rounded-full blur-[120px] pointer-events-none z-0"></div>
+
+    <!-- Sticky Header -->
+    <header id="header" class="fixed top-0 w-full z-50 transition-all duration-300 border-b border-transparent py-4">
+        <div class="max-w-7xl mx-auto px-6 flex justify-between items-center">
+            <!-- Logo -->
+            <a href="#" class="text-2xl font-serif font-bold tracking-wider z-50">
+                Cool<span class="text-accent">Floor.</span>
+            </a>
+
+            <!-- Desktop Nav -->
+            <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-gray-300">
+                <a href="#about" class="hover:text-white transition-colors">Преимущества</a>
+                <a href="#solution" class="hover:text-white transition-colors">Подход</a>
+                <a href="#process" class="hover:text-white transition-colors">Процесс</a>
+                <a href="#proof" class="hover:text-white transition-colors">Кейсы</a>
+            </nav>
+
+            <!-- CTA & Phone (Desktop) -->
+            <div class="hidden md:flex items-center gap-6">
+                <a href="tel:+74951234567" class="text-lg font-bold hover:text-accent transition-colors">
+                    +7 (495) 123-45-67
+                </a>
+                <a href="#booking" class="bg-white text-primary px-6 py-2.5 rounded-full font-bold text-sm hover:bg-accent hover:text-white transition-all duration-300">
+                    Заказать звонок
+                </a>
+            </div>
+
+            <!-- Mobile Menu Toggle -->
+            <button id="mobile-menu-btn" class="md:hidden text-white z-50 p-2">
+                <i data-lucide="menu" class="w-6 h-6"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Nav Overlay -->
+        <div id="mobile-menu" class="fixed inset-0 bg-primary/95 backdrop-blur-xl z-40 hidden flex-col items-center justify-center gap-8 opacity-0 transition-opacity duration-300">
+            <nav class="flex flex-col items-center gap-6 text-2xl font-serif">
+                <a href="#about" class="mobile-link hover:text-accent transition-colors">Преимущества</a>
+                <a href="#solution" class="mobile-link hover:text-accent transition-colors">Подход</a>
+                <a href="#process" class="mobile-link hover:text-accent transition-colors">Процесс</a>
+                <a href="#proof" class="mobile-link hover:text-accent transition-colors">Кейсы</a>
+            </nav>
+            <div class="flex flex-col items-center gap-4 mt-8">
+                <a href="tel:+74951234567" class="text-2xl font-bold text-accent">+7 (495) 123-45-67</a>
+                <a href="#booking" class="mobile-link bg-accent text-white px-8 py-4 rounded-full font-bold text-lg mt-4">Оставить заявку</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="relative z-10">
+
+        <!-- Hero Section -->
+        <section class="min-h-screen flex items-center pt-24 pb-12 px-6">
+            <div class="max-w-7xl mx-auto w-full grid md:grid-cols-2 gap-12 items-center">
+                <!-- Text Content -->
+                <div class="order-2 md:order-1 reveal">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-accent/30 bg-accent/10 text-accent text-sm font-semibold mb-6">
+                        <span class="relative flex h-2 w-2">
+                          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent opacity-75"></span>
+                          <span class="relative inline-flex rounded-full h-2 w-2 bg-accent"></span>
+                        </span>
+                        Свободны 2 бригады на завтра
+                    </div>
+                    <h1 class="text-5xl md:text-6xl lg:text-7xl font-serif leading-[1.1] mb-6">
+                        Идеально ровный пол <span class="text-accent italic">за 1 день.</span>
+                    </h1>
+                    <p class="text-gray-400 text-lg md:text-xl max-w-lg mb-8 font-light leading-relaxed">
+                        Немецкие технологии полусухой стяжки. Без усадки, трещин и участия заказчика. Гарантия 5 лет, закрепленная в договоре.
+                    </p>
+                    
+                    <!-- Trust Bullets -->
+                    <ul class="space-y-4 mb-10 text-gray-300 font-medium">
+                        <li class="flex items-center gap-3">
+                            <i data-lucide="check-circle-2" class="text-accent w-6 h-6 shrink-0"></i>
+                            Свой автопарк из 50+ единиц техники
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i data-lucide="check-circle-2" class="text-accent w-6 h-6 shrink-0"></i>
+                            Сдача объекта точно в срок или платим штраф
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i data-lucide="check-circle-2" class="text-accent w-6 h-6 shrink-0"></i>
+                            Идеальное основание под ламинат и паркет
+                        </li>
+                    </ul>
+
+                    <!-- Actions -->
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <a href="#booking" class="flex items-center justify-center gap-2 bg-accent hover:bg-accent-hover text-white px-8 py-4 rounded-full font-bold transition-all transform hover:scale-[1.02]">
+                            Рассчитать стоимость
+                            <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                        </a>
+                        <a href="#proof" class="flex items-center justify-center gap-2 px-8 py-4 rounded-full font-bold border border-white/20 hover:border-white hover:bg-white/5 transition-all">
+                            Смотреть объекты
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Visual Content -->
+                <div class="order-1 md:order-2 relative reveal delay-200">
+                    <div class="aspect-[4/5] md:aspect-square rounded-[2rem] overflow-hidden relative group">
+                        <!-- Pseudo-image (Using gradient + text for self-containment, ideally an Unsplash image) -->
+                        <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" 
+                             alt="" 
+                             class="object-cover w-full h-full transform group-hover:scale-105 transition-transform duration-700">
+                        
+                        <!-- Floating Badge -->
+                        <div class="absolute bottom-6 left-6 right-6 glass-panel rounded-2xl p-6 flex items-center justify-between">
+                            <div>
+                                <p class="text-sm text-gray-400 font-medium uppercase tracking-wider mb-1">Лазерный контроль</p>
+                                <p class="text-xl font-bold">Точность до 1 мм</p>
+                            </div>
+                            <div class="w-12 h-12 rounded-full bg-accent/20 flex items-center justify-center border border-accent/50">
+                                <i data-lucide="crosshair" class="text-accent"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Pain / Solution Section -->
+        <section id="solution" class="py-24 px-6 relative">
+            <div class="max-w-7xl mx-auto">
+                <div class="grid md:grid-cols-2 gap-16 items-center">
+                    <!-- Pain (Left) -->
+                    <div class="reveal">
+                        <h2 class="text-4xl md:text-5xl font-serif mb-6 leading-tight">
+                            Устали от <span class="text-accent">прорабов-пропаж</span> и скрытых смет?
+                        </h2>
+                        <p class="text-gray-400 mb-8 text-lg">
+                            Рынок переполнен дилетантами. Срывы сроков, некачественный цемент, трещины через месяц и залитые соседи — классика «дешевых» бригад.
+                        </p>
+                        <div class="space-y-6 border-l-2 border-red-500/30 pl-6">
+                            <div class="opacity-60 line-through decoration-red-500 decoration-2 text-lg">Постоянный перерасход материалов</div>
+                            <div class="opacity-60 line-through decoration-red-500 decoration-2 text-lg">Мусор и грязь на объекте</div>
+                            <div class="opacity-60 line-through decoration-red-500 decoration-2 text-lg">Отсутствие гарантий на бумаге</div>
+                        </div>
+                    </div>
+
+                    <!-- Solution (Right) -->
+                    <div class="glass-panel rounded-3xl p-8 md:p-12 relative reveal delay-200">
+                        <div class="absolute -top-6 -right-6 w-24 h-24 bg-accent/30 blur-[40px] rounded-full"></div>
+                        <h3 class="text-2xl font-bold mb-8 flex items-center gap-3">
+                            <span class="bg-accent text-white p-2 rounded-lg">
+                                <i data-lucide="shield-check" class="w-6 h-6"></i>
+                            </span>
+                            Решение CoolFloor
+                        </h3>
+                        <ul class="space-y-6">
+                            <li class="flex items-start gap-4">
+                                <i data-lucide="check" class="text-accent w-6 h-6 mt-1 shrink-0"></i>
+                                <div>
+                                    <strong class="block text-lg mb-1">Жесткие сроки</strong>
+                                    <span class="text-gray-400">Прописываем дедлайн в договоре. 1 день просрочки = штраф 5000₽.</span>
+                                </div>
+                            </li>
+                            <li class="flex items-start gap-4">
+                                <i data-lucide="check" class="text-accent w-6 h-6 mt-1 shrink-0"></i>
+                                <div>
+                                    <strong class="block text-lg mb-1">Премиум-качество</strong>
+                                    <span class="text-gray-400">Используем цемент М500 D0 и фиброволокно. Пол не трескается и не дает усадку.</span>
+                                </div>
+                            </li>
+                            <li class="flex items-start gap-4">
+                                <i data-lucide="check" class="text-accent w-6 h-6 mt-1 shrink-0"></i>
+                                <div>
+                                    <strong class="block text-lg mb-1">Чистота и порядок</strong>
+                                    <span class="text-gray-400">Растворонасос стоит на улице. В квартире только чистая укладка и затирка.</span>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features (Grid) -->
+        <section id="about" class="py-24 px-6 bg-surface">
+            <div class="max-w-7xl mx-auto">
+                <div class="text-center mb-16 reveal">
+                    <h2 class="text-4xl md:text-5xl font-serif mb-4">Оцифрованные <span class="italic text-accent">преимущества</span></h2>
+                    <p class="text-gray-400 text-lg">Почему застройщики и частные клиенты выбирают нас</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <!-- Feature 1 -->
+                    <div class="glass-panel p-8 rounded-3xl hover:border-accent/50 transition-colors duration-300 reveal">
+                        <div class="w-14 h-14 rounded-2xl bg-white/5 flex items-center justify-center mb-6 border border-white/10">
+                            <i data-lucide="zap" class="text-accent w-7 h-7"></i>
+                        </div>
+                        <h4 class="text-xl font-bold mb-3">Скорость работы</h4>
+                        <p class="text-gray-400">Одна бригада выполняет до 250 м² за 1 рабочую смену. Можно ходить уже через 12 часов.</p>
+                    </div>
+                    <!-- Feature 2 -->
+                    <div class="glass-panel p-8 rounded-3xl hover:border-accent/50 transition-colors duration-300 reveal delay-100">
+                        <div class="w-14 h-14 rounded-2xl bg-white/5 flex items-center justify-center mb-6 border border-white/10">
+                            <i data-lucide="calculator" class="text-accent w-7 h-7"></i>
+                        </div>
+                        <h4 class="text-xl font-bold mb-3">Точная смета</h4>
+                        <p class="text-gray-400">Цена фиксируется после выезда замерщика. Никаких доплат на объекте и скрытых услуг.</p>
+                    </div>
+                    <!-- Feature 3 -->
+                    <div class="glass-panel p-8 rounded-3xl hover:border-accent/50 transition-colors duration-300 reveal delay-200">
+                        <div class="w-14 h-14 rounded-2xl bg-white/5 flex items-center justify-center mb-6 border border-white/10">
+                            <i data-lucide="smartphone" class="text-accent w-7 h-7"></i>
+                        </div>
+                        <h4 class="text-xl font-bold mb-3">Интеграция с ТГ-ботом</h4>
+                        <p class="text-gray-400">Ежедневные фото и видеоотчеты о проделанной работе прямо в ваш Telegram.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Social Proof / Numbers -->
+        <section id="proof" class="py-24 px-6 border-t border-white/5">
+            <div class="max-w-7xl mx-auto">
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-8 mb-20 text-center md:text-left reveal">
+                    <div>
+                        <div class="text-5xl md:text-6xl font-serif font-bold text-accent mb-2">>10</div>
+                        <div class="text-gray-400 uppercase tracking-wide text-sm">Лет на рынке</div>
+                    </div>
+                    <div>
+                        <div class="text-5xl md:text-6xl font-serif font-bold text-white mb-2">500+</div>
+                        <div class="text-gray-400 uppercase tracking-wide text-sm">Сданных объектов</div>
+                    </div>
+                    <div>
+                        <div class="text-5xl md:text-6xl font-serif font-bold text-white mb-2">5</div>
+                        <div class="text-gray-400 uppercase tracking-wide text-sm">Лет гарантии</div>
+                    </div>
+                    <div>
+                        <div class="text-5xl md:text-6xl font-serif font-bold text-white mb-2">0</div>
+                        <div class="text-gray-400 uppercase tracking-wide text-sm">Дней просрочки в 2025</div>
+                    </div>
+                </div>
+
+                <!-- Testimonials -->
+                <div class="grid md:grid-cols-2 gap-8 reveal delay-100">
+                    <div class="p-8 bg-surface rounded-3xl relative">
+                        <i data-lucide="quote" class="absolute top-8 right-8 text-white/5 w-16 h-16"></i>
+                        <p class="text-lg italic mb-8 relative z-10 text-gray-300">
+                            «Ребята спасли наш проект. Прошлые подрядчики залили криво, пришлось демонтировать. CoolFloor приехали, за один день вывели 150 квадратов в ноль под укладку паркета. Высший пилотаж.»
+                        </p>
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-full bg-gray-700 overflow-hidden">
+                                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&q=80" alt="" class="w-full h-full object-cover">
+                            </div>
+                            <div>
+                                <div class="font-bold">Михаил Воронов</div>
+                                <div class="text-sm text-gray-500">Владелец загородного дома</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-8 bg-surface rounded-3xl relative">
+                        <i data-lucide="quote" class="absolute top-8 right-8 text-white/5 w-16 h-16"></i>
+                        <p class="text-lg italic mb-8 relative z-10 text-gray-300">
+                            «Работаем с ними на коммерческих объектах уже 3 года. Никакой головной боли с документами, всегда трезвые бригады, своя техника. Идеальный партнер для генподрядчика.»
+                        </p>
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-full bg-gray-700 overflow-hidden">
+                                <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&q=80" alt="" class="w-full h-full object-cover">
+                            </div>
+                            <div>
+                                <div class="font-bold">Елена Сабурова</div>
+                                <div class="text-sm text-gray-500">Руководитель проектов «СтройИнвест»</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- How It Works Section -->
+        <section id="process" class="py-24 px-6 bg-surface relative overflow-hidden border-t border-b border-white/5">
+            <!-- Decorative blur -->
+            <div class="absolute left-[-10%] top-[20%] w-[300px] h-[300px] bg-accent/10 blur-[80px] rounded-full pointer-events-none"></div>
+
+            <div class="max-w-7xl mx-auto relative z-10">
+                <div class="text-center mb-16 reveal">
+                    <h2 class="text-4xl md:text-5xl font-serif mb-4">Прозрачный <span class="italic text-accent">процесс</span></h2>
+                    <p class="text-gray-400 text-lg">От первого звонка до идеального пола — всего 4 шага</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-8 relative">
+                    <!-- Connecting Line (Desktop only) -->
+                    <div class="hidden md:block absolute top-[45px] left-[10%] right-[10%] h-[1px] bg-gradient-to-r from-accent/0 via-accent/50 to-accent/0 z-0"></div>
+
+                    <!-- Step 1 -->
+                    <div class="relative z-10 flex flex-col items-center text-center reveal">
+                        <div class="w-24 h-24 rounded-full bg-primary border border-white/10 flex items-center justify-center mb-6 text-3xl font-serif text-accent shadow-[0_0_30px_rgba(249,115,22,0.1)]">01</div>
+                        <h4 class="text-xl font-bold mb-3">Заявка и расчет</h4>
+                        <p class="text-gray-400 text-sm">Оставляете заявку. Мы перезваниваем за 5 минут и называем предварительную вилку цен.</p>
+                    </div>
+
+                    <!-- Step 2 -->
+                    <div class="relative z-10 flex flex-col items-center text-center reveal delay-100">
+                        <div class="w-24 h-24 rounded-full bg-primary border border-white/10 flex items-center justify-center mb-6 text-3xl font-serif text-accent shadow-[0_0_30px_rgba(249,115,22,0.1)]">02</div>
+                        <h4 class="text-xl font-bold mb-3">Бесплатный замер</h4>
+                        <p class="text-gray-400 text-sm">Инженер приезжает на объект с лазерным нивелиром. Фиксируем точную смету и сроки в договоре.</p>
+                    </div>
+
+                    <!-- Step 3 -->
+                    <div class="relative z-10 flex flex-col items-center text-center reveal delay-200">
+                        <div class="w-24 h-24 rounded-full bg-primary border border-accent/30 flex items-center justify-center mb-6 text-3xl font-serif text-white bg-accent/10 shadow-[0_0_30px_rgba(249,115,22,0.2)]">03</div>
+                        <h4 class="text-xl font-bold mb-3">Выполнение работ</h4>
+                        <p class="text-gray-400 text-sm">Завозим материалы и оборудование. Бригада выполняет заливку и шлифовку за 1 световой день.</p>
+                    </div>
+
+                    <!-- Step 4 -->
+                    <div class="relative z-10 flex flex-col items-center text-center reveal delay-300">
+                        <div class="w-24 h-24 rounded-full bg-primary border border-white/10 flex items-center justify-center mb-6 text-3xl font-serif text-accent shadow-[0_0_30px_rgba(249,115,22,0.1)]">04</div>
+                        <h4 class="text-xl font-bold mb-3">Сдача объекта</h4>
+                        <p class="text-gray-400 text-sm">Убираем за собой весь мусор. Вы принимаете работу, мы выдаем гарантийный сертификат на 5 лет.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ Section -->
+        <section id="faq" class="py-24 px-6 border-b border-white/5">
+            <div class="max-w-4xl mx-auto">
+                <div class="text-center mb-16 reveal">
+                    <h2 class="text-4xl md:text-5xl font-serif mb-4">Снимаем <span class="italic text-accent">вопросы</span></h2>
+                    <p class="text-gray-400 text-lg">Честно о том, что волнует наших клиентов</p>
+                </div>
+
+                <div class="space-y-4 reveal delay-100">
+                    <!-- FAQ Item 1 -->
+                    <details class="group glass-panel rounded-2xl overflow-hidden [&_summary::-webkit-details-marker]:hidden">
+                        <summary class="flex items-center justify-between p-6 cursor-pointer text-lg font-medium text-white hover:text-accent transition-colors">
+                            <span>А соседей не затопите?</span>
+                            <span class="transition duration-300 group-open:-rotate-180">
+                                <i data-lucide="chevron-down" class="w-5 h-5 text-gray-400"></i>
+                            </span>
+                        </summary>
+                        <div class="p-6 pt-0 text-gray-400 leading-relaxed border-t border-white/5 mt-2">
+                            Абсолютно исключено. Мы используем полусухую технологию — в растворе ровно столько воды, сколько необходимо для гидратации цемента. Смесь напоминает мокрый песок, из неё не выделяется влага, поэтому протечки невозможны физически.
+                        </div>
+                    </details>
+
+                    <!-- FAQ Item 2 -->
+                    <details class="group glass-panel rounded-2xl overflow-hidden [&_summary::-webkit-details-marker]:hidden">
+                        <summary class="flex items-center justify-between p-6 cursor-pointer text-lg font-medium text-white hover:text-accent transition-colors">
+                            <span>Кто покупает материалы?</span>
+                            <span class="transition duration-300 group-open:-rotate-180">
+                                <i data-lucide="chevron-down" class="w-5 h-5 text-gray-400"></i>
+                            </span>
+                        </summary>
+                        <div class="p-6 pt-0 text-gray-400 leading-relaxed border-t border-white/5 mt-2">
+                            Мы работаем под ключ. Наша компания сама закупает цемент М500, мытый песок и фиброволокно по оптовым ценам. Раствор замешивается на улице в пневмонагнетателе и подается по шлангам прямо в квартиру. Вам ничего не нужно искать и поднимать на этаж.
+                        </div>
+                    </details>
+
+                    <!-- FAQ Item 3 -->
+                    <details class="group glass-panel rounded-2xl overflow-hidden [&_summary::-webkit-details-marker]:hidden">
+                        <summary class="flex items-center justify-between p-6 cursor-pointer text-lg font-medium text-white hover:text-accent transition-colors">
+                            <span>А зимой работаете?</span>
+                            <span class="transition duration-300 group-open:-rotate-180">
+                                <i data-lucide="chevron-down" class="w-5 h-5 text-gray-400"></i>
+                            </span>
+                        </summary>
+                        <div class="p-6 pt-0 text-gray-400 leading-relaxed border-t border-white/5 mt-2">
+                            Да, мы работаем круглый год при температуре до -15°C. В зимний период мы добавляем в раствор специальные противоморозные добавки, а наша техника оборудована «тепляками», что гарантирует сохранение всех свойств стяжки в морозы.
+                        </div>
+                    </details>
+                </div>
+            </div>
+        </section>
+
+        <!-- Booking / Form CTA -->
+        <section id="booking" class="py-24 px-6 relative">
+            <div class="max-w-5xl mx-auto glass-panel rounded-[2.5rem] p-8 md:p-16 relative overflow-hidden reveal">
+                <!-- BG Accents -->
+                <div class="absolute top-0 right-0 w-[500px] h-[500px] bg-accent/20 blur-[100px] rounded-full translate-x-1/2 -translate-y-1/2 pointer-events-none"></div>
+                
+                <div class="relative z-10 grid md:grid-cols-5 gap-12 items-center">
+                    <div class="md:col-span-2">
+                        <h2 class="text-3xl md:text-5xl font-serif mb-4 leading-tight">Горят сроки?</h2>
+                        <p class="text-gray-300 text-lg mb-8">
+                            Оставьте заявку. Перезвоним через 5 минут, сделаем предварительный расчет и забронируем технику на удобную дату.
+                        </p>
+                        <div class="hidden md:block">
+                            <p class="text-sm text-gray-500 uppercase tracking-wider mb-2">Напрямую руководству:</p>
+                            <a href="mailto:hello@coolfloor.ru" class="text-xl font-bold hover:text-accent transition-colors">hello@coolfloor.ru</a>
+                        </div>
+                    </div>
+
+                    <div class="md:col-span-3">
+                        <form id="lead-form" class="space-y-6 bg-primary/50 p-8 rounded-3xl border border-white/5">
+                            <div class="grid md:grid-cols-2 gap-6">
+                                <div class="relative">
+                                    <label class="block text-sm font-medium text-gray-400 mb-2" for="name">Ваше имя</label>
+                                    <input type="text" id="name" required
+                                           class="w-full bg-transparent border-b border-white/20 px-0 py-3 text-white focus:outline-none focus:border-accent transition-colors placeholder-gray-600"
+                                           placeholder="Иван Иванов">
+                                </div>
+                                <div class="relative">
+                                    <label class="block text-sm font-medium text-gray-400 mb-2" for="phone">Телефон</label>
+                                    <input type="tel" id="phone" required
+                                           class="w-full bg-transparent border-b border-white/20 px-0 py-3 text-white focus:outline-none focus:border-accent transition-colors placeholder-gray-600"
+                                           placeholder="+7 (___) ___-__-__">
+                                </div>
+                            </div>
+                            
+                            <div class="relative">
+                                <label class="block text-sm font-medium text-gray-400 mb-2" for="area">Площадь объекта (м²)</label>
+                                <input type="number" id="area" 
+                                       class="w-full bg-transparent border-b border-white/20 px-0 py-3 text-white focus:outline-none focus:border-accent transition-colors placeholder-gray-600"
+                                       placeholder="Например: 120">
+                            </div>
+
+                            <button type="submit" class="w-full bg-accent hover:bg-accent-hover text-white py-4 rounded-xl font-bold text-lg uppercase tracking-wide transition-all transform hover:scale-[1.01] flex justify-center items-center gap-2 mt-4">
+                                Получить расчет
+                                <i data-lucide="calculator" class="w-5 h-5"></i>
+                            </button>
+
+                            <p class="text-xs text-gray-500 text-center mt-4">
+                                Нажимая кнопку, вы соглашаетесь с <a href="#" class="underline hover:text-gray-300">политикой конфиденциальности</a>.
+                            </p>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-[#0A0A0B] py-12 px-6 border-t border-white/5 relative z-10">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-8 md:gap-12">
+            <div class="md:col-span-1">
+                <a href="#" class="text-2xl font-serif font-bold tracking-wider block mb-4">
+                    Cool<span class="text-accent">Floor.</span>
+                </a>
+                <p class="text-gray-500 text-sm">Премиальные решения в сфере подготовки оснований и полусухой стяжки полов.</p>
+            </div>
+            
+            <div>
+                <h4 class="font-bold mb-4">Контакты</h4>
+                <ul class="space-y-2 text-gray-400 text-sm">
+                    <li><a href="tel:+74951234567" class="hover:text-accent transition-colors">+7 (495) 123-45-67</a></li>
+                    <li><a href="mailto:info@coolfloor.ru" class="hover:text-accent transition-colors">info@coolfloor.ru</a></li>
+                    <li>Москва, Пресненская наб., 12</li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="font-bold mb-4">Навигация</h4>
+                <ul class="space-y-2 text-gray-400 text-sm">
+                    <li><a href="#about" class="hover:text-white transition-colors">Преимущества</a></li>
+                    <li><a href="#solution" class="hover:text-white transition-colors">Наш подход</a></li>
+                    <li><a href="#proof" class="hover:text-white transition-colors">Отзывы</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="font-bold mb-4">Режим работы</h4>
+                <p class="text-gray-400 text-sm mb-2">Прием заявок: 24/7</p>
+                <p class="text-gray-400 text-sm">Выезд бригад: Ежедневно, без выходных.</p>
+            </div>
+        </div>
+        
+        <div class="max-w-7xl mx-auto mt-12 pt-8 border-t border-white/5 flex flex-col md:flex-row items-center justify-between text-xs text-gray-600">
+            <p>&copy; 2026 CoolFloor. Все права защищены. Создано Idea Lab by Coppa</p>
+            <div class="flex gap-4 mt-4 md:mt-0">
+                <a href="#" class="hover:text-gray-400">ИНН: 7712345678</a>
+                <a href="#" class="hover:text-gray-400">ОГРН: 1234567890123</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // 0. Lenis Smooth Scroll Initialization (Awwwards Style)
+        const lenis = new Lenis({
+            duration: 1.2,
+            easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+            direction: 'vertical',
+            gestureDirection: 'vertical',
+            smooth: true,
+            smoothTouch: false,
+            touchMultiplier: 2,
+        });
+
+        function raf(time) {
+            lenis.raf(time);
+            requestAnimationFrame(raf);
+        }
+
+        requestAnimationFrame(raf);
+
+        // Handle Anchor Links with Lenis
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = this.getAttribute('href');
+                if (target && target !== '#') {
+                    lenis.scrollTo(target);
+                }
+            });
+        });
+
+        // 1. Initialize Icons
+        lucide.createIcons();
+
+        // 2. Scroll Animation (AOS alternative via Intersection Observer)
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.15
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    observer.unobserve(entry.target); // Animate only once
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach((el) => {
+            observer.observe(el);
+        });
+
+        // 3. Sticky Header Style on Scroll
+        const header = document.getElementById('header');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                header.classList.add('bg-primary/90', 'backdrop-blur-md', 'border-white/10');
+                header.classList.remove('border-transparent');
+            } else {
+                header.classList.remove('bg-primary/90', 'backdrop-blur-md', 'border-white/10');
+                header.classList.add('border-transparent');
+            }
+        });
+
+        // 4. Mobile Menu Toggle
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+        let isMenuOpen = false;
+
+        function toggleMenu() {
+            isMenuOpen = !isMenuOpen;
+            if (isMenuOpen) {
+                mobileMenu.classList.remove('hidden');
+                // Small delay to allow display:block to apply before animating opacity
+                setTimeout(() => mobileMenu.classList.remove('opacity-0'), 10);
+                mobileBtn.innerHTML = '<i data-lucide="x" class="w-6 h-6"></i>';
+                document.body.style.overflow = 'hidden'; // Prevent scrolling
+                lenis.stop(); // Stop Lenis smooth scroll
+            } else {
+                mobileMenu.classList.add('opacity-0');
+                setTimeout(() => mobileMenu.classList.add('hidden'), 300);
+                mobileBtn.innerHTML = '<i data-lucide="menu" class="w-6 h-6"></i>';
+                document.body.style.overflow = '';
+                lenis.start(); // Resume Lenis smooth scroll
+            }
+            lucide.createIcons();
+        }
+
+        mobileBtn.addEventListener('click', toggleMenu);
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', toggleMenu);
+        });
+
+        // 5. Phone Mask
+        const phoneInput = document.getElementById('phone');
+        
+        phoneInput.addEventListener('input', function (e) {
+            let x = e.target.value.replace(/\D/g, '').match(/(\d{0,1})(\d{0,3})(\d{0,3})(\d{0,2})(\d{0,2})/);
+            if (!x[2] && x[1] !== '') {
+                e.target.value = x[1] === '7' || x[1] === '8' ? '+7 ' : '+' + x[1];
+            } else {
+                e.target.value = !x[2] ? x[1] : '+7 (' + x[2] + (x[3] ? ') ' + x[3] : '') + (x[4] ? '-' + x[4] : '') + (x[5] ? '-' + x[5] : '');
+            }
+        });
+
+        // 6. Form Submit Simulation
+        document.getElementById('lead-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const btn = e.target.querySelector('button[type="submit"]');
+            const originalText = btn.innerHTML;
+            
+            // Loading state
+            btn.innerHTML = '<i data-lucide="loader-2" class="w-5 h-5 animate-spin"></i> Отправка...';
+            lucide.createIcons();
+            
+            setTimeout(() => {
+                // Success state
+                btn.classList.remove('bg-accent', 'hover:bg-accent-hover');
+                btn.classList.add('bg-green-600', 'hover:bg-green-700');
+                btn.innerHTML = '<i data-lucide="check" class="w-5 h-5"></i> Заявка принята';
+                lucide.createIcons();
+                e.target.reset();
+                
+                // Revert after 3s
+                setTimeout(() => {
+                    btn.classList.add('bg-accent', 'hover:bg-accent-hover');
+                    btn.classList.remove('bg-green-600', 'hover:bg-green-700');
+                    btn.innerHTML = originalText;
+                }, 3000);
+            }, 1500);
+        });
+    </script>
+</body>
+</html>
